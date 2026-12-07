@@ -1,0 +1,55 @@
+{
+  "name": "roverfab-theme",
+  "displayName": "Roverfab Theme",
+  "description": "A minimal well-focused theme crafted for deep work, clear code, and effortless flow—designed to make long coding sessions feel productive and more enjoyable.",
+  "version": "1.5.0",
+  "author": "Hasnain Izhar",
+  "publisher": "roverfab",
+  "icon": "images/icon.png",
+  "repository": "https://github.com/roverfab/roverfab-theme.git",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "scripts": {
+    "build": "npm run build:zed && npm run build:jetbrains",
+    "build:zed": "node scripts/build-zed.mjs",
+    "build:jetbrains": "node scripts/build-jetbrains.mjs"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Roverfab Dark",
+        "type": "dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dark-color-theme.json"
+      },
+      {
+        "label": "Roverfab Light",
+        "type": "light",
+        "uiTheme": "vs",
+        "path": "./themes/light-color-theme.json"
+      },
+      {
+        "label": "Roverfab Pink (Baby Girl Wished)",
+        "type": "light",
+        "uiTheme": "vs",
+        "path": "./themes/pink-milky-theme.json"
+      },
+      {
+        "label": "Roverfab Burgundy (Dark)",
+        "type": "dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/burgundy-dark-theme.json"
+      },
+      {
+        "label": "Roverfab Burgundy (Light)",
+        "type": "light",
+        "uiTheme": "vs",
+        "path": "./themes/burgundy-light-theme.json"
+      }
+    ]
+  }
+}
