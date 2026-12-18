@@ -50,43 +50,9 @@ A modern VS Code theme with polished dark and light variants.
 1. Open VS Code or any supported editor
 2. Go to Extensions, Search and Install
 
-### Zed (coming soon)
-
-1. Open the Extensions view (`zed: extensions`)
-2. Search for "Roverfab Theme" and install
-
-### JetBrains IDEs (coming soon)
-
-1. Open Settings → Plugins → Marketplace
-2. Search for "Roverfab Theme" and install
-
 ## Usage
 
 - **VS Code:** Command Palette → "Preferences: Color Theme" → select a Roverfab theme
-- **Zed:** Command Palette → `theme selector: toggle` → select a Roverfab theme
-- **JetBrains:** Settings → Appearance & Behavior → Appearance → Theme → select a Roverfab theme
-  (the matching editor color scheme is applied with it)
-
-## Development
-
-The VS Code themes in `themes/` are the source of truth. The Zed and JetBrains
-themes are generated from them:
-
-```bash
-npm run build
-```
-
-This rewrites `zed/themes/roverfab.json` and the files under
-`jetbrains/src/main/resources/themes/`. Commit the generated files together with
-the theme change; CI fails if they are out of date.
-
-Releases are tag-driven, and each tag must match that port's version:
-
-| Tag | Version lives in | Publishes to |
-| --- | --- | --- |
-| `vscode-v1.2.3` | `package.json` | VS Code Marketplace, Open VSX |
-| `zed-v1.2.3` | `zed/extension.toml` | PR on `zed-industries/extensions` |
-| `jetbrains-v1.2.3` | `jetbrains/gradle.properties` | JetBrains Marketplace |
 
 ----------------------------------------------
 ## License
