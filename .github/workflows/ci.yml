@@ -16,6 +16,21 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install dev dependencies
+        run: npm ci
+
+      - name: Typecheck theme sources
+        run: npm run typecheck
+
+      - name: Regenerate themes and fail if stale
+        run: |
+          npm run build
+          if [ -n "$(git status --porcelain themes)" ]; then
+            git diff --stat themes
+            echo "::error::themes/*.json are stale. Run 'npm run build' and commit the result."
+            exit 1
+          fi
+
       - name: Validate theme JSON and package.json references
         run: |
           node -e '
