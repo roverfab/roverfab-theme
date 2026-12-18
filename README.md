@@ -54,6 +54,20 @@ A modern VS Code theme with polished dark and light variants.
 
 - **VS Code:** Command Palette → "Preferences: Color Theme" → select a Roverfab theme
 
+## Development
+
+VS Code only loads JSON themes, so the themes are written in TypeScript (`src/themes/*.ts`,
+typed by `src/types.ts`) and compiled to `themes/*.json`:
+
+```bash
+npm install
+npm run build      # rewrites themes/*.json
+npm run typecheck
+```
+
+Edit the `.ts` files, run the build, and commit both. CI fails if the JSON is out of date.
+Node 22.18+ runs the `.ts` files directly; there is no compile step.
+
 ----------------------------------------------
 ## License
 
